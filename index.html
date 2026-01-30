@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- SECTION: App Shell -->
+    <div class="app-shell">
+      <!-- SECTION: Header -->
+      <header class="app-header">
+        <div class="app-header__title-group">
+          <h1 class="app-title">Habit Tracker</h1>
+          <p class="app-subtitle">Build small wins that add up over time.</p>
+        </div>
+        <div class="app-header__meta">
+          <div class="today-pill">
+            <span class="today-label">Today</span>
+            <span class="today-date" id="todayDate"></span>
+          </div>
+          <div class="streak-pill">
+            <span class="streak-number" id="overallStreak">0</span>
+            <span class="streak-label">day streak</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout-grid">
+        <!-- SECTION: Today habits -->
+        <section class="panel panel--primary" aria-labelledby="today-heading">
+          <div class="panel__header">
+            <h2 id="today-heading" class="panel__title">Today's habits</h2>
+            <p class="panel__subtitle">Tap to check off what you've done.</p>
+          </div>
+
+          <ul class="habit-list" id="habitList" aria-live="polite"></ul>
+
+          <!-- SECTION: Add Habit Form -->
+          <form class="habit-form" id="habitForm" autocomplete="off">
+            <label class="field">
+              <span class="field__label">Add a new habit</span>
+              <div class="field__control">
+                <input
+                  id="habitInput"
+                  class="field__input"
+                  type="text"
+                  name="habit"
+                  placeholder="e.g. Drink water, Read 10 pages"
+                  required
+                  minlength="2"
+                />
+                <button type="submit" class="btn btn--primary">Add</button>
+              </div>
+            </label>
+          </form>
+        </section>
+
+        <!-- SECTION: Calendar -->
+        <section class="panel panel--secondary" aria-labelledby="calendar-heading">
+          <div class="panel__header panel__header--row">
+            <div>
+              <h2 id="calendar-heading" class="panel__title">Progress calendar</h2>
+              <p class="panel__subtitle">See how consistent you've been.</p>
+            </div>
+            <div class="calendar-nav">
+              <button class="icon-btn" type="button" id="prevWeekBtn" aria-label="Previous week">
+                <span>&lt;</span>
+              </button>
+              <p class="calendar-nav__label" id="weekLabel"></p>
+              <button class="icon-btn" type="button" id="nextWeekBtn" aria-label="Next week">
+                <span>&gt;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-legend">
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--empty"></span>
+              <span>0 habits</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--partial"></span>
+              <span>Some done</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--full"></span>
+              <span>All done</span>
+            </span>
+          </div>
+
+          <div class="calendar" id="calendarGrid" aria-label="Weekly habit completion"></div>
+        </section>
+      </main>
+
+      <!-- SECTION: Footer -->
+      <footer class="app-footer">
+        <p>Progress is built one day at a time. Miss a day? Just start again tomorrow.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
